@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>ARCHIVE 0: THE GENESIS</title>
+
+  <!-- Swiper CSS -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="wrapper">
+    <nav class="navbar">
+      <div class="nav-left">
+        <span id="search-toggle" class="search-text" aria-haspopup="true" aria-expanded="false">SEARCH</span>
+        <div id="search-inline" class="search-inline" aria-hidden="true">
+          <input id="game-search" type="text" placeholder="Find a game (e.g. tetris, sonic, pac-man)" />
+        </div>
+      </div>
+      <div class="nav-right"></div>
+    </nav>
+
+    <header class="main-header">
+      <h1>ARCHIVE 0</h1>
+      <p>THE GENESIS OF INTERACTIVE HISTORY</p>
+    </header>
+
+    <section class="card-section">
+      <div class="swiper mySwiper">
+        <div class="swiper-wrapper">
+          <div class="swiper-slide" data-game="mario"><img src=img/mario.jpg></div>
+          <div class="swiper-slide" data-game="sonic"><img src=img/sonic.jpg></div>
+          <div class="swiper-slide" data-game="tetris"><img src=img/tetris.jpg></div>
+          <div class="swiper-slide" data-game="pacman"><img src=img/pacman.jpg></div>
+          <div class="swiper-slide" data-game="dk"><img src=img/dk.jpg></div>
+          <div class="swiper-slide" data-game="spaceinvaders"><img src=img/space_invaders.jpg></div>
+          <div class="swiper-slide" data-game="streetfighter2"><img src=img/streetfighter2.jpg></div>
+          <div class="swiper-slide" data-game="finalfantasy"><img src=img/finalfantasy.jpg></div>
+          <div class="swiper-slide" data-game="doom"><img src=img/doom.jpg></div>
+          <div class="swiper-slide" data-game="metroid"><img src=img/metroid.jpg></div>
+        </div>
+
+        <div class="swiper-button-next"></div>
+        <div class="swiper-button-prev"></div>
+      </div>
+    </section>
+
+    <footer class="main-footer">
+      <p>CURATED BY KIM YE-IL • ART NO. 20260343</p>
+    </footer>
+  </div>
+
+  <!-- 팝업(모달) -->
+  <div id="game-popup" class="popup-overlay" aria-hidden="true">
+    <div class="popup-content" role="dialog" aria-modal="true" aria-labelledby="popup-title">
+      <button class="close-x" id="popup-close" aria-label="close">×</button>
+      <div class="popup-body">
+        <div class="popup-left">
+          <div class="tv-frame">
+            <div class="tv-screen">
+              <img id="popup-img" src="" alt="Game Art">
+            </div>
+            <div class="tv-legs"></div>
+          </div>
+        </div>
+        <div class="popup-right">
+          <span class="popup-label">ITEM 001 / CORE COLLECTION</span>
+          <h2 id="popup-title">GAME TITLE</h2>
+          <div class="popup-meta">
+            <p><strong>YEAR:</strong> <span id="popup-year"></span></p>
+            <p><strong>DEV:</strong> <span id="popup-dev"></span></p>
+            <p><strong>GENRE:</strong> <span id="popup-genre"></span></p>
+          </div>
+          <hr />
+          <div class="popup-significance">
+            <p id="popup-desc"></p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Swiper JS -->
+  <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>

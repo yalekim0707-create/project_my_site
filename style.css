@@ -1,0 +1,156 @@
+/* 기본 */
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: #fff;
+  color: #000;
+  font-family: 'Inter', 'Helvetica Neue', Arial, sans-serif;
+}
+.wrapper { padding: 24px 48px; min-height: 100vh; display: flex; flex-direction: column; }
+
+/* Navbar: SEARCH 텍스트만 왼쪽에 */
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 24px 0;
+}
+.nav-left { display: flex; align-items: center; gap: 18px; }
+.search-text {
+  cursor: pointer;
+  font-weight: 700;
+  letter-spacing: 1px;
+  user-select: none;
+  background: none;
+  border: none;
+  color: inherit;
+  padding: 0;
+}
+
+/* 인라인 검색창 (기본 숨김) */
+.search-inline { display: none; align-items: center; }
+.search-inline.active { display: flex; }
+.search-inline input {
+  font-size: 1rem;
+  padding: 8px 10px;
+  border: none;
+  border-bottom: 2px solid #ddd;
+  outline: none;
+  width: 320px;
+  background: transparent;
+  font-family: inherit;
+}
+
+/* 헤더 */
+.main-header { text-align: center; margin: 24px 0 10px; }
+.main-header h1 { font-size: 3rem; letter-spacing: 8px; margin: 0; }
+.main-header p { margin: 6px 0 0; color: #666; font-size: 0.9rem; }
+
+/* Swiper */
+.card-section { margin: 40px 0; }
+.mySwiper { width: 100%; padding: 40px 0; }
+.swiper-slide {
+  width: 280px;
+  height: 380px;
+  border: 4px solid #000;
+  background: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: transform 220ms ease;
+}
+.swiper-slide img { width: 100%; height: 100%; object-fit: cover; }
+
+/* Modal (TV 스타일 화면) */
+.popup-overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(255,255,255,0.96);
+  z-index: 3000;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+}
+.popup-overlay.show { display: flex; }
+.popup-content {
+  background: #fff;
+  width: 92%;
+  max-width: 1100px;
+  border: 4px solid #000;
+  padding: 36px;
+  position: relative;
+  display: grid;
+  gap: 20px;
+}
+.close-x {
+  position: absolute;
+  right: 12px;
+  top: 8px;
+  font-size: 28px;
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+.popup-body { display: grid; grid-template-columns: 1fr 1.2fr; gap: 28px; align-items: start; }
+
+/* TV frame / screen */
+.tv-frame {
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:12px;
+}
+.tv-screen {
+  width: 100%;
+  max-width: 420px;
+  background: #000;
+  padding: 14px;
+  border: 6px solid #000;
+  box-shadow: 12px 12px 0 rgba(0,0,0,1);
+  border-radius: 6px;
+  position: relative;
+  overflow: hidden;
+}
+.tv-screen img {
+  width: 100%;
+  height: auto;
+  display: block;
+  object-fit: cover;
+  border-radius: 2px;
+  /* 화면 내부 여백처럼 보이게 */
+  box-shadow: inset 0 0 0 4px rgba(0,0,0,0.6);
+}
+.tv-legs {
+  width: 80px;
+  height: 8px;
+  background: #000;
+  border-radius: 4px;
+  box-shadow: 0 6px 0 rgba(0,0,0,1);
+  align-self:center;
+}
+
+/* 텍스트 영역 */
+.popup-label { font-size: 12px; color: #888; letter-spacing: 2px; }
+#popup-title { font-size: 2rem; margin: 6px 0 14px; display: inline-block; border-bottom: 4px solid #000; padding-bottom: 6px; }
+.popup-meta p { margin: 6px 0; color: #333; }
+.popup-significance {
+  max-height: 320px;
+  overflow-y: auto;
+  padding-right: 8px;
+}
+.popup-significance p {
+  color: #444;
+  line-height: 1.8;
+  white-space: pre-line;
+}
+
+/* 반응형 */
+@media (max-width: 900px) {
+  .popup-body { grid-template-columns: 1fr; }
+  .swiper-slide { width: 200px; height: 280px; }
+  #popup-title { font-size: 1.6rem; }
+  .search-inline input { width: 180px; font-size: 0.9rem; }
+  .tv-screen { max-width: 100%; padding: 10px; }
+}
